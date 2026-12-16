@@ -2,6 +2,7 @@ version: 2
 
 sources:
   - name: topm              # alias used in SQL: source('topm', ...)
-    schema: dbo             # schema where the raw table lives
+    schema: dbo             # schema where the raw tables live
     tables:
-      - name: stock_raw     # our raw stock table (loaded by load_to_azure.py)
+      - name: stock_raw     # stock snapshot (loaded by load_to_azure.py)
+      - name: purchases_raw # purchase lines / goods intake (loaded by load_to_azure.py)

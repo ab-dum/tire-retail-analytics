@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_purchases
+    description: "Cleaned purchase lines (goods intake), one row per line."
+    columns:
+      - name: purchase_line_id
+        description: "Primary key of a purchase line."
+        data_tests:
+          - unique
+          - not_null
+      - name: ean
+        data_tests:
+          - not_null
+      - name: purchase_date
+        data_tests:
+          - not_null
+      - name: quantity
+        data_tests:
+          - not_null
+      - name: season
+        description: "Summer / Winter / All-Season; null if unknown or invalid."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Summer', 'Winter', 'All-Season']
+      - name: list_price
+        description: "Manufacturer's official gross list price (KB price), sent to dealers via price lists / PRICAT. Null when not provided."
+      - name: discount_rate
+        description: "1 - purchase_price / list_price. Null when either price is unknown."

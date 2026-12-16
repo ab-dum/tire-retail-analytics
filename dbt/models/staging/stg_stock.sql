@@ -13,11 +13,8 @@ cleaned as (
         upper(trim(brand))                           as brand,
         trim(description)                            as description,
                 -- translate German season labels; unknown values -> null
-        case trim(season)
-            when 'Sommer'           then 'Summer'
-            when 'Winter'           then 'Winter'
-            when 'Ganzjahresreifen' then 'All-Season'
-        end                                          as season,
+                -- translate German season labels (shared macro); unknown values -> null
+        {{ translate_season('season') }}             as season,
 
         -- unify spelling variants and translate vehicle classes
         case trim(vehicle_class)
