@@ -80,6 +80,7 @@ dbt docs serve
 
 - A serverless Azure SQL database pauses when idle; the first connection fails with error 40613 while it resumes. Fix: longer login timeout (120 s) and a retry.
 - Power BI's auto-detected relationship settings are a starting point, not a decision.
+- Anonymization has to be checked column by column, not just for the obvious fields. Before publishing I scanned every column for real names: staff were already pseudonymized, but the marketplace reference column still contained real company names. I pseudonymized it at the extract step, so a future export cannot leak it again.
 
 ## Roadmap
 
