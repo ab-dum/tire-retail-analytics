@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_stock
+    description: "Cleaned stock snapshot, one row per product (EAN)."
+    columns:
+      - name: ean
+        description: "European Article Number - product primary key."
+        data_tests:
+          - unique
+          - not_null
+      - name: brand
+        data_tests:
+          - not_null
+      - name: season
+        description: "Summer / Winter / All-Season; null if unknown."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Summer', 'Winter', 'All-Season']
+      - name: vehicle_class
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Passenger Car', 'SUV/4x4', 'Light Truck', 'Truck', 'Motorcycle', 'Other']
+      - name: quantity
+        data_tests:
+          - not_null

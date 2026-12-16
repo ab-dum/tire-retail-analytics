@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: "Product dimension - one row per EAN."
+    columns:
+      - name: ean
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_stock
+    description: "Stock snapshot fact - one row per EAN with quantities and values."
+    columns:
+      - name: ean
+        data_tests:
+          - not_null
+          # every fact row must point to an existing product
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: ean

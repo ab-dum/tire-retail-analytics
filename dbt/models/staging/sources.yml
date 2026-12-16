@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: topm              # alias used in SQL: source('topm', ...)
+    schema: dbo             # schema where the raw table lives
+    tables:
+      - name: stock_raw     # our raw stock table (loaded by load_to_azure.py)

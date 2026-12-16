@@ -1,0 +1,21 @@
+# dbt project config: tells dbt where models live and how to build them.
+name: 'tire_analytics'
+version: '1.0.0'
+config-version: 2
+
+# Which profile (connection) in ~/.dbt/profiles.yml to use.
+profile: 'tire_analytics'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+# Default build strategy per folder:
+#   staging -> view  (lightweight, always fresh)
+#   marts   -> table (the star-schema outputs, physically stored)
+models:
+  tire_analytics:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
